@@ -1,0 +1,21 @@
+[project]
+name = "rental-management"
+version = "0.1.0"
+description = "Application de gestion locative"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "streamlit",
+    "sqlalchemy",
+    "alembic",
+    "pydantic-settings",
+    "python-dotenv",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "httpx",
+    "ruff",
+]
