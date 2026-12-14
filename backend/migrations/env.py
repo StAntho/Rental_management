@@ -8,7 +8,7 @@ from backend.app.core.config import settings
 from backend.app.database.session import Base
 
 # Import des modèles pour permettre leur détection par Alembic
-# from backend.app import models  # noqa: F401
+from backend.app import models  # noqa: F401
 config = context.config
 
 # Configuration des logs
