@@ -1,8 +1,11 @@
 from datetime import date
 from sqlalchemy import Boolean, Date, ForeignKey, Integer
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from backend.app.database.session import Base
+from typing import TYPE_CHECKING
 
+if TYPE_CHECKING:
+    from backend.app.models.rent_schedule import RentSchedule
 
 class LeaseTenant(Base):
     __tablename__ = "lease_tenants"
@@ -22,6 +25,14 @@ class LeaseTenant(Base):
         ForeignKey("tenants.id"),
         nullable=False,
         index=True,
+    )
+
+    lease: Mapped["Lease"] = relationship(
+        back_populates="tenants",
+    )
+
+    tenant: Mapped["Tenant"] = relationship(
+        back_populates="leases",
     )
 
     rent_share: Mapped[int] = mapped_column(
@@ -49,6 +60,11 @@ class LeaseTenant(Base):
         Boolean,
         default=False,
         nullable=False,
+    )
+
+    rent_schedules: Mapped[list["RentSchedule"]] = relationship(
+        back_populates="lease_tenant",
+        cascade="all, delete-orphan",
     )
 
     def __repr__(self) -> str:

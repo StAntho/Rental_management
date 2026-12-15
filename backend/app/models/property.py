@@ -1,7 +1,7 @@
 from datetime import datetime
 from decimal import Decimal
 from sqlalchemy import Boolean, DateTime, Integer, Numeric, String, Text, func
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from backend.app.database.session import Base
 
 
@@ -53,6 +53,9 @@ class Property(Base):
         nullable=True,
     )
 
+    leases: Mapped[list["Lease"]] = relationship(
+        back_populates="property",
+    )
     is_active: Mapped[bool] = mapped_column(
         Boolean,
         default=True,

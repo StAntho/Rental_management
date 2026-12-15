@@ -8,7 +8,7 @@ from sqlalchemy import (
     Text,
     func,
 )
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from backend.app.database.session import Base
 
 
@@ -24,6 +24,15 @@ class Lease(Base):
         ForeignKey("properties.id"),
         nullable=False,
         index=True,
+    )
+
+    property: Mapped["Property"] = relationship(
+        back_populates="leases",
+    )
+
+    tenants: Mapped[list["LeaseTenant"]] = relationship(
+        back_populates="lease",
+        cascade="all, delete-orphan",
     )
 
     start_date: Mapped[date] = mapped_column(
