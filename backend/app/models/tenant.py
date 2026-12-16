@@ -66,6 +66,10 @@ class Tenant(Base):
         nullable=False,
     )
 
+    payments: Mapped[list["Payment"]] = relationship(
+        back_populates="payer_tenant",
+    )
+
     def __repr__(self) -> str:
         return (
             f"<Tenant(id={self.id}, "

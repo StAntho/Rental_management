@@ -13,9 +13,9 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from backend.app.database.session import Base
 from typing import TYPE_CHECKING
-
 if TYPE_CHECKING:
     from backend.app.models.rent_schedule_history import RentScheduleHistory
+    from backend.app.models.payment_allocation import PaymentAllocation
 
 class RentSchedule(Base):
     __tablename__ = "rent_schedules"
@@ -118,4 +118,8 @@ class RentSchedule(Base):
     # Relations
     lease_tenant: Mapped["LeaseTenant"] = relationship(
         back_populates="rent_schedules",
+    )
+
+    payment_allocations: Mapped[list["PaymentAllocation"]] = relationship(
+        back_populates="rent_schedule",
     )
