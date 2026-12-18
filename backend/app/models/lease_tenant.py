@@ -1,11 +1,15 @@
 from datetime import date
-from sqlalchemy import Boolean, Date, ForeignKey, Integer
-from sqlalchemy.orm import Mapped, mapped_column, relationship
-from backend.app.database.session import Base
 from typing import TYPE_CHECKING
 
+from sqlalchemy import Boolean, Date, ForeignKey, Integer
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from backend.app.database.session import Base
+
 if TYPE_CHECKING:
+    from backend.app.models.lease import Lease
     from backend.app.models.rent_schedule import RentSchedule
+    from backend.app.models.tenant import Tenant
 
 class LeaseTenant(Base):
     __tablename__ = "lease_tenants"

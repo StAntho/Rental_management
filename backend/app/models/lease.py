@@ -1,4 +1,6 @@
 from datetime import date, datetime
+from typing import TYPE_CHECKING
+
 from sqlalchemy import (
     Date,
     DateTime,
@@ -9,8 +11,12 @@ from sqlalchemy import (
     func,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
+
 from backend.app.database.session import Base
 
+if TYPE_CHECKING:
+    from backend.app.models.lease_tenant import LeaseTenant
+    from backend.app.models.property import Property
 
 class Lease(Base):
     __tablename__ = "leases"

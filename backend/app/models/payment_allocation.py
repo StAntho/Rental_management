@@ -7,7 +7,6 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     Index,
-    Text,
     func,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -16,8 +15,8 @@ from backend.app.database.session import Base
 
 if TYPE_CHECKING:
     from backend.app.models.payment import Payment
-    from backend.app.models.rent_schedule import RentSchedule
     from backend.app.models.payment_allocation_history import PaymentAllocationHistory
+    from backend.app.models.rent_schedule import RentSchedule
 
 
 class PaymentAllocation(Base):

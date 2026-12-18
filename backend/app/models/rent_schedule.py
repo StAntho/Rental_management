@@ -1,4 +1,6 @@
 from datetime import date, datetime
+from typing import TYPE_CHECKING
+
 from sqlalchemy import (
     Boolean,
     Date,
@@ -11,11 +13,13 @@ from sqlalchemy import (
     func,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
+
 from backend.app.database.session import Base
-from typing import TYPE_CHECKING
+
 if TYPE_CHECKING:
-    from backend.app.models.rent_schedule_history import RentScheduleHistory
+    from backend.app.models.lease_tenant import LeaseTenant
     from backend.app.models.payment_allocation import PaymentAllocation
+    from backend.app.models.rent_schedule_history import RentScheduleHistory
 
 class RentSchedule(Base):
     __tablename__ = "rent_schedules"

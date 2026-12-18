@@ -1,8 +1,14 @@
 from datetime import datetime
 from decimal import Decimal
+from typing import TYPE_CHECKING
+
 from sqlalchemy import Boolean, DateTime, Integer, Numeric, String, Text, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
+
 from backend.app.database.session import Base
+
+if TYPE_CHECKING:
+    from backend.app.models.lease import Lease
 
 
 class Property(Base):

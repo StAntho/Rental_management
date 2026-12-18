@@ -17,6 +17,7 @@ from backend.app.database.session import Base
 
 if TYPE_CHECKING:
     from backend.app.models.payment_allocation import PaymentAllocation
+    from backend.app.models.payment_history import PaymentHistory
     from backend.app.models.tenant import Tenant
 
 class Payment(Base):
@@ -89,5 +90,9 @@ class Payment(Base):
     )
 
     allocations: Mapped[list["PaymentAllocation"]] = relationship(
+        back_populates="payment",
+    )
+
+    history: Mapped[list["PaymentHistory"]] = relationship(
         back_populates="payment",
     )

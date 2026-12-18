@@ -1,9 +1,13 @@
 from datetime import datetime
+from typing import TYPE_CHECKING
 
-from sqlalchemy import DateTime, ForeignKey, Integer, JSON, String, Text, func
+from sqlalchemy import JSON, DateTime, ForeignKey, String, Text, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from backend.app.database.session import Base
+
+if TYPE_CHECKING:
+    from backend.app.models.rent_schedule import RentSchedule
 
 
 class RentScheduleHistory(Base):
